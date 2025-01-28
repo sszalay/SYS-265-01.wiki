@@ -42,3 +42,6 @@
 * then add the snmp service to the firewall with these commands:
 * firewall-cmd --permanent --add-service=snmp
 * firewall-cmd --reload
+* then run this command to make sure it is running:
+* systemctl status snmpd
+*
