@@ -6,6 +6,7 @@
 * after configuring snmp on the browser there is a restart snmp service button press that
 
 **configuring nmon01**
+* BEFORE GOING ON NMON01 CABLE IT SO IT IS CONNECTED TO LAN!!
 * on nmon01
 * run nmtui
 * IP --> 10.0.5.11/24
@@ -19,3 +20,20 @@
 * /etc/ssh/sshd_config
 * go into this file and replace the yes after this line to a no
 ![rootssh](https://github.com/user-attachments/assets/a13f8809-2f86-4ab6-ac16-0367ff94effd)
+* next go onto mgmt01-scott
+* open DNS manager
+* add an A record for nmon01-scott and make sure to make a PTR record as well
+* after this sshing to nmon01-scott from mgmt01-scott should work
+
+**install snmpd on web01**
+* setup web01 the same way that you setup nmon01-scott
+* DON'T FORGET TO CABLE THE MACHINE TO LAN
+* AND CREATE A AND PTR RECORDS
+* after it is setup run this command
+* sudo yum install net-snmp-utils net-snmp
+* after goto this folder:
+* /etc/snmp and create a copy of snmpd.conf with this command:
+* sudo cp snmpd.conf snmpd_copy.conf
+* after open the original select all text and delete then add these lines:
+<img width="489" alt="Screenshot 2025-01-28 at 12 09 31 PM" src="https://github.com/user-attachments/assets/3276fe58-dfdf-4015-91c3-72431cd8ab88" />
+
