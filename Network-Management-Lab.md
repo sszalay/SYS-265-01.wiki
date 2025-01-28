@@ -36,4 +36,9 @@
 * sudo cp snmpd.conf snmpd_copy.conf
 * after open the original select all text and delete then add these lines:
 <img width="489" alt="Screenshot 2025-01-28 at 12 09 31 PM" src="https://github.com/user-attachments/assets/3276fe58-dfdf-4015-91c3-72431cd8ab88" />
-
+* enable and start the service with these commands:
+* systemctl enable snmpd
+* systemctl start snmpd
+* then add the snmp service to the firewall with these commands:
+* firewall-cmd --permanent --add-service=snmp
+* firewall-cmd --reload
