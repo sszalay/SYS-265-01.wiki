@@ -3,6 +3,7 @@
 * sign in with admin/pfsense
 * follow this config image:
 <img width="481" alt="Screenshot 2025-01-28 at 11 56 50 AM" src="https://github.com/user-attachments/assets/bdd88b60-8140-4815-a8da-dcc4f280e19f" />
+
 * after configuring snmp on the browser there is a restart snmp service button press that
 
 **configuring nmon01**
@@ -20,6 +21,7 @@
 * /etc/ssh/sshd_config
 * go into this file and replace the yes after this line to a no
 ![rootssh](https://github.com/user-attachments/assets/a13f8809-2f86-4ab6-ac16-0367ff94effd)
+
 * next go onto mgmt01-scott
 * open DNS manager
 * add an A record for nmon01-scott and make sure to make a PTR record as well
@@ -36,6 +38,7 @@
 * sudo cp snmpd.conf snmpd_copy.conf
 * after open the original select all text and delete then add these lines:
 <img width="489" alt="Screenshot 2025-01-28 at 12 09 31 PM" src="https://github.com/user-attachments/assets/3276fe58-dfdf-4015-91c3-72431cd8ab88" />
+
 * enable and start the service with these commands:
 * systemctl enable snmpd
 * systemctl start snmpd
