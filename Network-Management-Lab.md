@@ -47,4 +47,21 @@
 * firewall-cmd --reload
 * then run this command to make sure it is running:
 * systemctl status snmpd
-*
+
+**Install snmp service on ad01 & Install snmp tools on mgmt01**
+* on server manager right click on ad01
+* click add roles and features
+* go to the features section and select SNMP
+* do the same form the mgmt01 server
+
+**enable remote management on ad01**
+* right click the ad01 server
+* and click on computer management
+* YOU WILL get an error
+* in order to get around this error run this POWERSHELL command on the ad01 server:
+* Set-NetFirewallRule -DisplayGroup "Remote Event Log Management" -Enabled True
+* try to use computer management again it should work
+* goto services and click on SNMP
+* right click goto properties and switch to the security tab
+* add SYS265 as a community string 
+* and limit the queries to nmon01-scott
