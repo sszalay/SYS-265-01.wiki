@@ -31,3 +31,15 @@ Get-ADOrganizationalUnit -identity "OU=Test OU,DC=scott,DC=local" | Set-ADObject
 
 ### **Deploying Software via GPO**
 
+Before I was able to create a Share with mgmt01 I had to install the *File Server and File Server Resource Manager* sharing feature.
+Then I was able to add the mgmt01 machine as a share.
+
+You also might have to run this powershell command to allow the share through the firewall.
+
+```
+netsh advfirewall firewall set rule group=”Remote File Server Resource Manager Management” new enable=yes
+```
+
+Then just click through the wizard to share the folder you want on mgmt01.
+
+
